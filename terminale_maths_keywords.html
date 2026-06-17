@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminale Maths — Complete Keyword Guide</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --bg:#ffffff;--bg2:#f6f5f1;--bg3:#edecea;
+  --text:#1a1a18;--text2:#5c5c57;--text3:#9a9a94;
+  --border:rgba(0,0,0,.1);--border2:rgba(0,0,0,.2);
+  --purple:#534AB7;--pb:#EEEDFE;--pd:#3C3489;
+  --teal:#1D9E75;--tb:#E1F5EE;--td:#085041;
+  --coral:#D85A30;--cb:#FAECE7;--cd:#712B13;
+  --amber:#BA7517;--ab:#FAEEDA;--ad:#633806;
+  --blue:#185FA5;--bb:#E6F1FB;--bd:#0C447C;
+  --r:10px;--rl:14px;--mono:'Courier New',monospace;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#1b1b19;--bg2:#242421;--bg3:#2d2d2a;--text:#e6e4dc;--text2:#a6a49c;--text3:#66665f;--border:rgba(255,255,255,.09);--border2:rgba(255,255,255,.18);--pb:#26215C;--tb:#04342C;--cb:#4A1B0C;--ab:#412402;--bb:#042C53;--purple:#AFA9EC;--teal:#5DCAA5;--coral:#F0997B;--amber:#EF9F27;--blue:#85B7EB;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+/* layout */
+.shell{display:flex;min-height:100vh}
+.sidebar{width:240px;min-width:240px;background:var(--bg2);border-right:.5px solid var(--border);padding:1.25rem 0;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
+.sb-head{font-size:10px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;padding:0 1rem .6rem}
+.sb-group{margin-bottom:.25rem}
+.sb-group-label{font-size:10px;color:var(--text3);padding:.5rem 1rem .2rem;text-transform:uppercase;letter-spacing:.08em}
+.nav{display:block;padding:6px 1rem;font-size:12.5px;color:var(--text2);cursor:pointer;border:none;background:none;width:100%;text-align:left;border-left:2px solid transparent;transition:all .12s}
+.nav:hover{background:var(--bg3);color:var(--text)}
+.nav.on{color:var(--purple);border-left-color:var(--purple);background:var(--pb);font-weight:500}
+.content{flex:1;padding:2.5rem 3rem;max-width:900px}
+/* typography */
+.ch-hdr{display:flex;align-items:flex-start;gap:1rem;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:.5px solid var(--border)}
+.badge{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ch-title{font-size:22px;font-weight:500;margin-bottom:3px}
+.ch-sub{font-size:13px;color:var(--text2)}
+.sec{margin-bottom:1.75rem}
+.sec-title{font-size:15px;font-weight:500;margin-bottom:.6rem;padding-bottom:.4rem;border-bottom:.5px solid var(--border)}
+p{font-size:14px;line-height:1.8;margin-bottom:.6rem;color:var(--text)}
+/* formula */
+.f{background:var(--bg3);border-radius:var(--r);border-left:3px solid var(--purple);padding:.65rem 1rem;margin:.6rem 0;font-family:var(--mono);font-size:13px;line-height:1.9;white-space:pre-wrap;color:var(--text)}
+.f.t{border-left-color:var(--teal)}
+.f.c{border-left-color:var(--coral)}
+.f.a{border-left-color:var(--amber)}
+.f.b{border-left-color:var(--blue)}
+/* cards */
+.card{background:var(--bg2);border-radius:var(--r);border:.5px solid var(--border);padding:.85rem 1rem;margin-bottom:.75rem;font-size:14px}
+.card-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;margin:.6rem 0}
+.mc{background:var(--bg2);border-radius:var(--r);border:.5px solid var(--border);padding:.65rem .9rem}
+.mc-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.mc-val{font-size:17px;font-weight:500}
+/* tips */
+.tip{background:var(--tb);border-left:3px solid var(--teal);border-radius:var(--r);padding:.65rem 1rem;font-size:13px;margin:.6rem 0;color:var(--td)}
+.warn{background:var(--ab);border-left:3px solid var(--amber);border-radius:var(--r);padding:.65rem 1rem;font-size:13px;margin:.6rem 0;color:var(--ad)}
+.err{background:var(--cb);border-left:3px solid var(--coral);border-radius:var(--r);padding:.65rem 1rem;font-size:13px;margin:.6rem 0;color:var(--cd)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13px;margin:.6rem 0}
+th{background:var(--bg3);padding:7px 10px;text-align:left;font-weight:500;border-bottom:.5px solid var(--border2)}
+td{padding:7px 10px;border-bottom:.5px solid var(--border)}
+tr:last-child td{border-bottom:none}
+/* tags */
+.tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:99px;margin-right:4px;font-weight:500}
+.tp{background:var(--pb);color:var(--pd)}.tt{background:var(--tb);color:var(--td)}.tc{background:var(--cb);color:var(--cd)}.ta{background:var(--ab);color:var(--ad)}
+/* chart */
+.cw{position:relative;width:100%;height:220px;margin:.6rem 0}
+/* controls */
+.ctrl{display:flex;align-items:center;gap:10px;margin:.4rem 0;flex-wrap:wrap;font-size:13px;color:var(--text2)}
+.ctrl input[type=range]{flex:1;min-width:80px}
+.ctrl select{font-size:13px}
+.cv{font-weight:500;color:var(--text);min-width:40px}
+/* page */
+.page{display:none}.page.on{display:block}
+/* code block */
+.code{background:var(--bg3);border-radius:var(--r);padding:.75rem 1rem;font-family:var(--mono);font-size:13px;margin:.6rem 0;line-height:1.8;white-space:pre;overflow-x:auto;color:var(--text)}
+.kw{color:var(--purple);font-weight:500}
+.fn{color:var(--teal)}
+.cm{color:var(--text3)}
+.str{color:var(--coral)}
+/* step nav */
+.steps{display:flex;gap:6px;margin-bottom:.75rem;flex-wrap:wrap}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--border2);cursor:pointer;transition:background .15s}
+.step-dot.on{background:var(--purple)}
+.step-panel{display:none}.step-panel.on{display:block}
+.step-nav{display:flex;gap:8px;margin-top:.6rem}
+/* variation table */
+.vtable{font-family:var(--mono);font-size:13px;border-collapse:collapse;width:100%;margin:.6rem 0}
+.vtable td,.vtable th{border:.5px solid var(--border2);padding:6px 12px;text-align:center}
+.vtable th{background:var(--bg3);font-weight:500}
+.arr-up{color:var(--teal);font-size:16px}.arr-dn{color:var(--coral);font-size:16px}
+@media(max-width:680px){.sidebar{display:none}.content{padding:1rem}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+<div class="sb-head">Terminale Maths</div>
+
+<div class="sb-group">
+<div class="sb-group-label">Geometry &amp; Space</div>
+<button class="nav on" onclick="go(0)">Colinéarité</button>
+<button class="nav" onclick="go(1)">Coplanaire</button>
+<button class="nav" onclick="go(2)">Géo-espace &amp; Orthogonale</button>
+<button class="nav" onclick="go(3)">Sécantes</button>
+</div>
+
+<div class="sb-group">
+<div class="sb-group-label">Analysis</div>
+<button class="nav" onclick="go(4)">Limites &amp; Asymptotes</button>
+<button class="nav" onclick="go(5)">Croissance Comparée</button>
+<button class="nav" onclick="go(6)">Théorème des Gendarmes</button>
+<button class="nav" onclick="go(7)">Théorème Comparaison</button>
+<button class="nav" onclick="go(8)">Suites</button>
+<button class="nav" onclick="go(9)">Continuité &amp; TVI</button>
+<button class="nav" onclick="go(10)">Théorème Point Fixe</button>
+<button class="nav" onclick="go(11)">Dichotomie</button>
+<button class="nav" onclick="go(12)">Dérivée, Tangente &amp; Double dérivée</button>
+<button class="nav" onclick="go(13)">Tableau de variation</button>
+<button class="nav" onclick="go(14)">Déterminer les limites de f</button>
+<button class="nav" onclick="go(15)">Déterminer les variations de f</button>
+</div>
+
+<div class="sb-group">
+<div class="sb-group-label">Probability</div>
+<button class="nav" onclick="go(16)">Bernoulli &amp; Binomiale</button>
+<button class="nav" onclick="go(17)">Loi des Grands Nombres</button>
+</div>
+
+<div class="sb-group">
+<div class="sb-group-label">Algebra &amp; Number</div>
+<button class="nav" onclick="go(18)">Bezout</button>
+<button class="nav" onclick="go(19)">Grands théorèmes</button>
+</div>
+
+<div class="sb-group">
+<div class="sb-group-label">Tools</div>
+<button class="nav" onclick="go(20)">Python</button>
+<button class="nav" onclick="go(21)">Casio Graph 35+E</button>
+</div>
+</nav>
+
+<!-- CONTENT -->
+<main class="content">
+
+<!-- ═══════════════════════════════ 0: COLINÉARITÉ ═══ -->
+<div class="page on" id="p0">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--pb);font-size:22px">→</div>
+  <div><div class="ch-title">Colinéarité</div>
+  <div class="ch-sub"><span class="tag tp">Vectors</span><span class="tag tt">2D / 3D</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">What does colinear mean?</div>
+<p>Two vectors <b>u</b> and <b>v</b> are <em>colinear</em> (parallel) if one is a scalar multiple of the other. Three points A, B, C are colinear if vectors AB and AC are colinear.</p>
+<div class="f">Vectors u(a, b) and v(c, d) are colinear if and only if:
+  ad - bc = 0    ← this is the cross-product determinant
+
+In 3D: u(a,b,c) and v(d,e,f) are colinear if:
+  u = k·v  for some scalar k
+  i.e.  a/d = b/e = c/f  (ratios are equal)</div>
+<div class="tip">At the bac: to prove 3 points are colinear, compute det(AB, AC) = 0 in 2D, or show AB = k·AC in 3D.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Determinant method (2D)</div>
+<div class="f">A(x_A, y_A),  B(x_B, y_B),  C(x_C, y_C)
+
+AB = (x_B - x_A,  y_B - y_A)
+AC = (x_C - x_A,  y_C - y_A)
+
+det(AB, AC) = (x_B-x_A)(y_C-y_A) - (y_B-y_A)(x_C-x_A)
+
+= 0  ⟹  A, B, C are colinear</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Ratio method (3D)</div>
+<div class="f">AB = (2, 4, -6)   and   AC = (1, 2, -3)
+
+Check: AB = 2·AC  ✓  so A, B, C are colinear</div>
+<div class="warn">In 3D, the determinant det = 0 is not enough alone — you must show the full colinearity of the vectors.</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 1: COPLANAIRE ═══ -->
+<div class="page" id="p1">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--tb);font-size:22px">&#9645;</div>
+  <div><div class="ch-title">Coplanaire</div>
+  <div class="ch-sub"><span class="tag tt">3D Geometry</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Definition</div>
+<p>Four points A, B, C, D are <em>coplanar</em> if they all lie in the same plane. Equivalently, vector AD can be written as a linear combination of AB and AC.</p>
+<div class="f">A, B, C, D are coplanar if and only if:
+
+  AD = alpha·AB + beta·AC
+
+for some real numbers alpha and beta.
+
+Method: write the system of 3 equations (x, y, z)
+and check it has a solution.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Step-by-step method</div>
+<div class="card">
+<p style="margin:0;font-size:13px">
+1. Compute AB, AC, AD from coordinates<br>
+2. Set AD = alpha·AB + beta·AC<br>
+3. Write the 3 equations (one per coordinate)<br>
+4. Solve the first two equations for alpha and beta<br>
+5. Check the third equation is satisfied<br>
+6. If yes → coplanar. If no → not coplanar.
+</p>
+</div>
+<div class="tip">You only have 2 unknowns but 3 equations — the third is the consistency check.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Example</div>
+<div class="f">A(1,0,0)  B(2,1,0)  C(0,1,1)  D(3,2,1)
+
+AB = (1,1,0)   AC = (-1,1,1)   AD = (2,2,1)
+
+Set: (2,2,1) = alpha(1,1,0) + beta(-1,1,1)
+
+x: 2 = alpha - beta
+y: 2 = alpha + beta   →  alpha=2, beta=0
+z: 1 = 0·alpha + 1·beta = 0 ≠ 1  ✗
+
+NOT coplanar.</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 2: GEO-ESPACE ═══ -->
+<div class="page" id="p2">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--bb);font-size:22px">&#8861;</div>
+  <div><div class="ch-title">Géo-espace &amp; Orthogonalité</div>
+  <div class="ch-sub"><span class="tag" style="background:var(--bb);color:var(--bd)">3D</span><span class="tag tp">Planes &amp; Lines</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Essential vocabulary</div>
+<table>
+<tr><th>Term</th><th>Meaning</th><th>Condition</th></tr>
+<tr><td>Perpendicular lines</td><td>u · v = 0</td><td>Dot product = 0</td></tr>
+<tr><td>Line ⊥ plane</td><td>Line direction = normal n</td><td>u colinear to n</td></tr>
+<tr><td>Parallel planes</td><td>Same normal direction</td><td>n1 = k·n2</td></tr>
+<tr><td>Plane ⊥ plane</td><td>Normals perpendicular</td><td>n1 · n2 = 0</td></tr>
+<tr><td>Line ∥ plane</td><td>u · n = 0</td><td>AND line not in plane</td></tr>
+<tr><td>Skew lines (gauches)</td><td>Not parallel, no intersection</td><td>Verify both</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sec-title">Dot product — no arrow glitch version</div>
+<p>The dot product of u(a, b, c) and v(d, e, f):</p>
+<div class="f">u · v = a*d + b*e + c*f
+
+||u|| = sqrt(a² + b² + c²)
+
+cos(theta) = (u · v) / (||u|| * ||v||)
+
+u ⊥ v   if and only if   u · v = 0</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Distance from point M to a plane</div>
+<div class="f c">Plane: ax + by + cz + d = 0
+Point: M(x0, y0, z0)
+
+d(M, plane) = |a*x0 + b*y0 + c*z0 + d|
+              ─────────────────────────
+                  sqrt(a² + b² + c²)</div>
+<div class="tip">The denominator is simply ||n||, the norm of the normal vector.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Distance between two points</div>
+<div class="f t">A(x_A, y_A, z_A)  and  B(x_B, y_B, z_B)
+
+AB = sqrt((x_B-x_A)² + (y_B-y_A)² + (z_B-z_A)²)</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Interactive dot product calculator</div>
+<div class="ctrl"><label>u = (</label>
+<input type="number" id="ua" value="1" style="width:50px;font-size:13px;padding:4px"> ,
+<input type="number" id="ub" value="2" style="width:50px;font-size:13px;padding:4px"> ,
+<input type="number" id="uc" value="3" style="width:50px;font-size:13px;padding:4px"> )</div>
+<div class="ctrl"><label>v = (</label>
+<input type="number" id="va" value="4" style="width:50px;font-size:13px;padding:4px"> ,
+<input type="number" id="vb" value="0" style="width:50px;font-size:13px;padding:4px"> ,
+<input type="number" id="vc" value="-1" style="width:50px;font-size:13px;padding:4px"> )</div>
+<button onclick="calcDot()" style="margin:.4rem 0;font-size:13px">Calculate</button>
+<div id="dot-res" class="card" style="margin-top:.5rem;font-family:var(--mono);font-size:13px"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 3: SÉCANTES ═══ -->
+<div class="page" id="p3">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--cb);font-size:22px">&#10799;</div>
+  <div><div class="ch-title">Sécantes (Intersecting lines)</div>
+  <div class="ch-sub"><span class="tag tc">Geometry</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Definition</div>
+<p>Two lines are <em>sécantes</em> (intersecting) if they meet at exactly one point. In 3D, lines can also be parallel or skew (gauches).</p>
+</div>
+
+<div class="sec">
+<div class="sec-title">How to test if two lines intersect (3D)</div>
+<div class="card">
+<p style="font-size:13px;margin:0">
+Given line D1 with parametric form (using parameter t)<br>
+and line D2 with parametric form (using parameter s):<br><br>
+1. Set coordinates equal: x1(t) = x2(s), y1(t) = y2(s), z1(t) = z2(s)<br>
+2. Solve the first two equations for t and s<br>
+3. Substitute into the third — if satisfied: INTERSECT<br>
+4. If contradiction: check if direction vectors are colinear (parallel) or not (skew/gauche)
+</p>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Decision tree</div>
+<table>
+<tr><th>Result</th><th>Conclusion</th></tr>
+<tr><td>System has solution (t, s)</td><td>Lines are intersecting (sécantes)</td></tr>
+<tr><td>No solution + direction vectors colinear</td><td>Lines are parallel (parallèles)</td></tr>
+<tr><td>No solution + direction vectors not colinear</td><td>Lines are skew (gauches)</td></tr>
+<tr><td>Infinite solutions</td><td>Lines are identical (confondues)</td></tr>
+</table>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 4: LIMITES & ASYMPTOTES ═══ -->
+<div class="page" id="p4">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--ab);font-size:22px">lim</div>
+  <div><div class="ch-title">Limites &amp; Asymptotes</div>
+  <div class="ch-sub"><span class="tag ta">Analysis</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Limit rules — operations</div>
+<div class="f">If lim f = L and lim g = M  (L, M finite):
+
+  lim (f + g) = L + M
+  lim (f * g) = L * M
+  lim (f / g) = L / M    (if M ≠ 0)
+
+Indeterminate forms (need more work):
+  ∞ - ∞,   0 × ∞,   ∞/∞,   0/0</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Standard limits to know</div>
+<div class="f t">lim(x→+∞)  x^n = +∞     (n > 0)
+lim(x→+∞)  e^x = +∞
+lim(x→-∞)  e^x = 0
+lim(x→+∞)  ln(x) = +∞
+lim(x→0+)  ln(x) = -∞
+lim(x→+∞)  (1/x) = 0
+lim(x→0)   sin(x)/x = 1</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Asymptotes — the 3 types</div>
+<table>
+<tr><th>Type</th><th>Condition</th><th>Equation</th></tr>
+<tr><td>Horizontal</td><td>lim(x→±∞) f(x) = L</td><td>y = L</td></tr>
+<tr><td>Vertical</td><td>lim(x→a) f(x) = ±∞</td><td>x = a</td></tr>
+<tr><td>Oblique</td><td>lim(x→∞) [f(x) - (ax+b)] = 0</td><td>y = ax + b</td></tr>
+</table>
+<div class="tip">To find an oblique asymptote: do polynomial long division, then check the remainder → 0.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Interactive: see asymptotes appear</div>
+<div class="ctrl">
+  <label>Function</label>
+  <select id="asym-fn" onchange="updateAsym()">
+    <option value="hor">1/x (horizontal + vertical)</option>
+    <option value="obl">(x²+1)/x (oblique)</option>
+    <option value="ex">e^x / (1+e^x) (horizontal both sides)</option>
+  </select>
+</div>
+<div id="asym-info" class="card" style="font-size:13px;margin-bottom:.5rem"></div>
+<div class="cw" style="height:240px"><canvas id="asym-chart" role="img" aria-label="Function with asymptotes"></canvas></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 5: CROISSANCE COMPARÉE ═══ -->
+<div class="page" id="p5">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--tb);font-size:18px">e^x</div>
+  <div><div class="ch-title">Croissance Comparée</div>
+  <div class="ch-sub"><span class="tag tt">Limits</span><span class="tag tp">e^x vs polynomials</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">The fundamental results</div>
+<p>Exponential growth beats polynomial growth. Always. No matter how large n is:</p>
+<div class="f">As x → +∞:
+
+  e^x grows faster than any power of x:
+  lim(x→+∞)  x^n / e^x = 0     for all n ≥ 0
+  lim(x→+∞)  e^x / x^n = +∞   for all n ≥ 0
+
+  ln(x) grows slower than any power of x:
+  lim(x→+∞)  ln(x) / x^n = 0   for all n > 0
+
+As x → 0+:
+  lim(x→0+)  x^n * ln(x) = 0   for all n > 0</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">How to use this at the bac</div>
+<div class="f t">Example: lim(x→+∞) (x^5 + 3x) / e^x
+
+Factor out e^x from denominator:
+= (x^5 + 3x) × (1/e^x)
+= x^5/e^x + 3x/e^x
+→ 0 + 0 = 0   (by croissance comparée)</div>
+<div class="f t">Example: lim(x→+∞) x * e^(-x)
+= x / e^x  →  0   (e^x dominates)</div>
+<div class="warn">The trick: whenever you see e^x with a polynomial, the e^x ALWAYS wins at +∞.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Interactive: see who wins</div>
+<div class="ctrl">
+  <label>Power n</label>
+  <input type="range" min="1" max="10" step="1" value="3" id="cc-n" oninput="updateCC()">
+  <span class="cv" id="cc-n-out">3</span>
+</div>
+<div class="cw"><canvas id="cc-chart" role="img" aria-label="Comparison of x^n vs e^x"></canvas></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 6: GENDARMES ═══ -->
+<div class="page" id="p6">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--cb);font-size:18px">&#x21AF;</div>
+  <div><div class="ch-title">Théorème des Gendarmes (Squeeze theorem)</div>
+  <div class="ch-sub"><span class="tag tc">Limits</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Statement</div>
+<div class="f c">If  g(x) ≤ f(x) ≤ h(x)  near x = a,
+and  lim g(x) = lim h(x) = L,
+
+then   lim f(x) = L.
+
+The two "gendarmes" (police) trap f between them.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Classic example</div>
+<div class="f">Find lim(x→∞) sin(x)/x:
+
+We know:  -1 ≤ sin(x) ≤ 1
+Divide by x (x > 0):  -1/x ≤ sin(x)/x ≤ 1/x
+
+lim(-1/x) = 0  and  lim(1/x) = 0
+
+By Gendarmes:  lim sin(x)/x = 0 ✓</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">How to use at the bac</div>
+<div class="card">
+<p style="font-size:13px;margin:0">
+1. Find a function g ≤ f and a function h ≥ f (use |sin| ≤ 1, |cos| ≤ 1, bounds on oscillating terms)<br>
+2. Show both g and h tend to the same limit L<br>
+3. Conclude f → L by the Gendarmes theorem<br><br>
+<b>Typical setup:</b> f involves sin or cos multiplied by something that → 0
+</p>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 7: THÉORÈME COMPARAISON ═══ -->
+<div class="page" id="p7">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--pb);font-size:16px">≤ →</div>
+  <div><div class="ch-title">Théorème de Comparaison</div>
+  <div class="ch-sub"><span class="tag tp">Limits</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Statement</div>
+<div class="f">If  f(x) ≤ g(x)  near a, then:
+
+  If lim f(x) = +∞  →  lim g(x) = +∞
+  If lim g(x) = -∞  →  lim f(x) = -∞
+
+In other words: "something bigger than +∞ is also +∞"</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Difference from Gendarmes</div>
+<table>
+<tr><th>Theorem</th><th>What you need</th><th>Conclusion</th></tr>
+<tr><td>Gendarmes</td><td>g ≤ f ≤ h, both → L</td><td>f → L (finite limit)</td></tr>
+<tr><td>Comparaison</td><td>f ≤ g, f → +∞</td><td>g → +∞</td></tr>
+<tr><td>Comparaison</td><td>f ≤ g, g → -∞</td><td>f → -∞</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sec-title">Example</div>
+<div class="f">Show lim(x→+∞) (e^x - x) = +∞
+
+We know e^x ≥ x² for large x  (croissance comparée)
+So: e^x - x ≥ x² - x = x(x-1) → +∞
+
+By Théorème de Comparaison: e^x - x → +∞ ✓</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 8: SUITES ═══ -->
+<div class="page" id="p8">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--tb);font-size:16px">u_n</div>
+  <div><div class="ch-title">Suites (Sequences)</div>
+  <div class="ch-sub"><span class="tag tt">Series</span><span class="tag tp">Convergence</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Types of sequences</div>
+<table>
+<tr><th>Type</th><th>Definition</th><th>Formula</th></tr>
+<tr><td>Arithmetic</td><td>u(n+1) = u(n) + r</td><td>u(n) = u(0) + n*r</td></tr>
+<tr><td>Geometric</td><td>u(n+1) = q * u(n)</td><td>u(n) = u(0) * q^n</td></tr>
+<tr><td>General</td><td>u(n+1) = f(u(n))</td><td>no closed form</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sec-title">Sum formulas — must know!</div>
+<div class="f">Arithmetic (first n+1 terms, from 0 to n):
+  Sum = (n+1) × u(0) + r × n(n+1)/2
+  Or:  Sum = (n+1) × (u(0) + u(n)) / 2
+
+Geometric (q ≠ 1):
+  u(0) + u(1) + ... + u(n) = u(0) × (1 - q^(n+1)) / (1 - q)
+
+Special case:
+  1 + q + q² + ... + q^n = (1 - q^(n+1)) / (1 - q)</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Convergence of geometric sequences</div>
+<div class="f t">|q| < 1   →   q^n → 0   (sequence converges to 0)
+|q| > 1   →   |q^n| → +∞  (sequence diverges)
+ q = 1    →   q^n = 1  for all n
+ q = -1   →   oscillates between -1 and 1</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Monotonicity — how to prove</div>
+<div class="f">Method 1: compute u(n+1) - u(n)
+  > 0 → increasing,   < 0 → decreasing
+
+Method 2: if u(n+1) = f(u(n)) and f increasing,
+  compare u(1) and u(0): if u(1) > u(0) → increasing
+
+Method 3: for u(n+1)/u(n):
+  > 1 → increasing,   < 1 → decreasing   (when u > 0)</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 9: CONTINUITÉ & TVI ═══ -->
+<div class="page" id="p9">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--tb);font-size:18px">~</div>
+  <div><div class="ch-title">Continuité &amp; Corollaire TVI</div>
+  <div class="ch-sub"><span class="tag tt">Analysis</span><span class="tag tp">IVT</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Continuity — definition</div>
+<div class="f">f is continuous at x = a  if:
+
+  lim(x→a) f(x) = f(a)
+
+No jumps, no holes, no vertical asymptotes.</div>
+<div class="tip">Polynomials, sin, cos, e^x, ln(x) are always continuous on their domain. For piecewise functions, check the join point by computing both one-sided limits.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Theorem: IVT (TVI — Théorème des Valeurs Intermédiaires)</div>
+<div class="f t">If f is continuous on [a, b]
+and f(a) and f(b) have opposite signs   (i.e. f(a) * f(b) < 0)
+
+then there exists c in ]a, b[  such that  f(c) = 0.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Corollaire (strict version)</div>
+<div class="f">If f is continuous AND strictly monotone on [a, b],
+and f(a) * f(b) < 0,
+
+then there exists a UNIQUE c in ]a, b[  such that  f(c) = 0.</div>
+<div class="card"><p style="font-size:13px;margin:0">
+<b>Bac template answer:</b><br>
+"f is continuous on [a,b] (as a polynomial/exp/...). f is strictly increasing/decreasing on [a,b] (from the variation table). f(a) = ... and f(b) = .... Since f(a) and f(b) have opposite signs, by the corollary of the IVT, there exists a unique c in ]a,b[ such that f(c) = 0."
+</p></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Interactive: IVT visualiser</div>
+<div class="ctrl">
+  <label>a</label><input type="range" min="-3" max="0" step="0.1" value="-1" id="ivt-a" oninput="updateIVT()"><span class="cv" id="ivt-a-out">-1</span>
+  <label>b</label><input type="range" min="0" max="3" step="0.1" value="2" id="ivt-b" oninput="updateIVT()"><span class="cv" id="ivt-b-out">2</span>
+</div>
+<div id="ivt-info" class="card" style="font-size:13px;margin-bottom:.5rem"></div>
+<div class="cw" style="height:220px"><canvas id="ivt-chart" role="img" aria-label="IVT visualiser"></canvas></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 10: POINT FIXE ═══ -->
+<div class="page" id="p10">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--pb);font-size:18px">&#x2219;</div>
+  <div><div class="ch-title">Théorème du Point Fixe</div>
+  <div class="ch-sub"><span class="tag tp">Sequences</span><span class="tag tt">Continuity</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Definition</div>
+<p>A <em>fixed point</em> of a function f is a value x such that f(x) = x. On a graph, it's where the curve y = f(x) crosses the line y = x.</p>
+</div>
+
+<div class="sec">
+<div class="sec-title">Fixed point theorem</div>
+<div class="f">If f is continuous on [a, b]  AND  f maps [a,b] into [a,b]
+(i.e.  a ≤ f(x) ≤ b  for all x in [a,b])
+
+then f has at least one fixed point in [a, b].
+
+Proof idea: apply IVT to g(x) = f(x) - x.
+  g(a) = f(a) - a ≥ 0   (since f(a) ≥ a)
+  g(b) = f(b) - b ≤ 0   (since f(b) ≤ b)
+  → g changes sign → g(c) = 0 → f(c) = c</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Connection to sequences u(n+1) = f(u(n))</div>
+<div class="card"><p style="font-size:13px;margin:0">
+If the sequence u(n+1) = f(u(n)) converges to a limit L,<br>
+then by continuity of f: L = f(L), so L is a fixed point of f.<br><br>
+<b>At the bac:</b> "If the sequence converges to L, then passing to the limit in u(n+1) = f(u(n)) gives L = f(L), so L is a fixed point — solve this equation."
+</p></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 11: DICHOTOMIE ═══ -->
+<div class="page" id="p11">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--ab);font-size:16px">&#247;</div>
+  <div><div class="ch-title">Méthode de la Dichotomie (Bisection)</div>
+  <div class="ch-sub"><span class="tag ta">Algorithms</span><span class="tag tt">Root finding</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">What is it?</div>
+<p>A method to find a root of f numerically, by repeatedly halving an interval [a, b] where f changes sign.</p>
+</div>
+
+<div class="sec">
+<div class="sec-title">Algorithm</div>
+<div class="f">Given: f continuous on [a,b], f(a)*f(b) < 0
+
+Repeat:
+  m = (a + b) / 2    ← midpoint
+
+  If f(m) = 0: done, m is the root
+  If f(a)*f(m) < 0: root is in [a, m], set b = m
+  Else: root is in [m, b], set a = m
+
+Stop when |b - a| < desired precision (e.g. 0.01)</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Python implementation</div>
+<div class="code"><span class="kw">def</span> <span class="fn">dichotomie</span>(f, a, b, precision):
+    <span class="kw">while</span> b - a > precision:
+        m = (a + b) / 2
+        <span class="kw">if</span> f(a) * f(m) < 0:
+            b = m
+        <span class="kw">else</span>:
+            a = m
+    <span class="kw">return</span> (a + b) / 2</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Interactive bisection</div>
+<div class="ctrl">
+  <label>Precision</label>
+  <select id="dich-prec" onchange="stepDich()">
+    <option value="0.5">0.5</option>
+    <option value="0.1">0.1</option>
+    <option value="0.01" selected>0.01</option>
+    <option value="0.001">0.001</option>
+  </select>
+  <button onclick="stepDich()">Run</button>
+</div>
+<div id="dich-log" class="code" style="max-height:180px;overflow-y:auto;font-size:12px"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 12: DÉRIVÉE & TANGENTE ═══ -->
+<div class="page" id="p12">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--cb);font-size:16px">f'</div>
+  <div><div class="ch-title">Dérivée, Tangente &amp; Double dérivée</div>
+  <div class="ch-sub"><span class="tag tc">Calculus</span><span class="tag tp">Convexity</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Derivative rules — complete table</div>
+<table>
+<tr><th>f(x)</th><th>f'(x)</th></tr>
+<tr><td>x^n</td><td>n*x^(n-1)</td></tr>
+<tr><td>sqrt(x)</td><td>1 / (2*sqrt(x))</td></tr>
+<tr><td>e^x</td><td>e^x</td></tr>
+<tr><td>e^(ax)</td><td>a*e^(ax)</td></tr>
+<tr><td>ln(x)</td><td>1/x</td></tr>
+<tr><td>ln(u(x))</td><td>u'(x)/u(x)</td></tr>
+<tr><td>sin(x)</td><td>cos(x)</td></tr>
+<tr><td>cos(x)</td><td>-sin(x)</td></tr>
+<tr><td>u*v</td><td>u'v + uv'</td></tr>
+<tr><td>u/v</td><td>(u'v - uv') / v²</td></tr>
+<tr><td>f(g(x))</td><td>g'(x) * f'(g(x))   ← chain rule</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sec-title">Equation of the tangent at x = a</div>
+<div class="f c">y = f(a) + f'(a) * (x - a)
+
+The slope of the tangent is f'(a).
+
+Coefficient directeur (slope from two points):
+  slope = (y_B - y_A) / (x_B - x_A)</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Second derivative f'' — convexity</div>
+<div class="card-row">
+<div class="mc" style="border-left:3px solid var(--teal)"><div class="mc-lbl">f''(x) &gt; 0</div><div style="font-size:13px;margin-top:4px"><b>Convex</b> — curves up ∪<br>Tangent BELOW curve<br>f' is increasing</div></div>
+<div class="mc" style="border-left:3px solid var(--coral)"><div class="mc-lbl">f''(x) &lt; 0</div><div style="font-size:13px;margin-top:4px"><b>Concave</b> — curves down ∩<br>Tangent ABOVE curve<br>f' is decreasing</div></div>
+<div class="mc" style="border-left:3px solid var(--amber)"><div class="mc-lbl">f'' changes sign at a</div><div style="font-size:13px;margin-top:4px"><b>Inflection point</b><br>Curvature switches<br>f'(a) is a local extremum of f'</div></div>
+</div>
+<div class="warn">Bac trick: if the tangent is ABOVE the curve → concave → f'' &lt; 0. If BELOW → convex → f'' &gt; 0.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Interactive tangent explorer</div>
+<div class="ctrl">
+  <label>a =</label>
+  <input type="range" min="-2.5" max="2.5" step="0.1" value="1" id="tan-a" oninput="updateTan()">
+  <span class="cv" id="tan-a-out">1.0</span>
+  <select id="tan-fn" onchange="updateTan()">
+    <option value="sq">x²</option>
+    <option value="cb">x³</option>
+    <option value="sin">sin(x)</option>
+    <option value="ex">e^x</option>
+  </select>
+</div>
+<div class="card-row" id="tan-stats"></div>
+<div class="cw" style="height:240px"><canvas id="tan-chart" role="img" aria-label="Function with tangent"></canvas></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 13: TABLEAU DE VARIATION ═══ -->
+<div class="page" id="p13">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--tb);font-size:16px">&#x2197;&#x2198;</div>
+  <div><div class="ch-title">Tableau de Variation</div>
+  <div class="ch-sub"><span class="tag tt">Analysis</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">How to build one — method</div>
+<div class="card">
+<p style="font-size:13px;margin:0">
+1. Find the domain of f<br>
+2. Compute f'(x)<br>
+3. Solve f'(x) = 0 and f'(x) undefined<br>
+4. Study the sign of f'(x) on each interval<br>
+5. Deduce where f increases (+) or decreases (-)<br>
+6. Compute f at each critical point and at the boundaries<br>
+7. Fill in the tableau
+</p>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Template tableau</div>
+<table class="vtable">
+<tr><th>x</th><th>-∞</th><th></th><th>a</th><th></th><th>b</th><th></th><th>+∞</th></tr>
+<tr><th>f'(x)</th><td></td><td style="color:var(--coral)">-</td><td>0</td><td style="color:var(--teal)">+</td><td>0</td><td style="color:var(--coral)">-</td><td></td></tr>
+<tr><th>f(x)</th><td>+∞</td><td class="arr-dn">↘</td><td style="color:var(--coral)">f(a)</td><td class="arr-up">↗</td><td style="color:var(--teal)">f(b)</td><td class="arr-dn">↘</td><td>-∞</td></tr>
+</table>
+<div class="tip">f'(x) > 0 ↗ increasing. f'(x) &lt; 0 ↘ decreasing. At f'(x) = 0: local min or max.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Worked example: f(x) = x³ - 3x</div>
+<div class="f">f'(x) = 3x² - 3 = 3(x-1)(x+1)
+
+f'(x) = 0  when x = -1 or x = 1
+
+Sign of f':
+  x < -1:  f'(x) > 0  (increasing)
+  -1 < x < 1:  f'(x) < 0  (decreasing)
+  x > 1:  f'(x) > 0  (increasing)
+
+f(-1) = -1+3 = 2  (local max)
+f(1)  = 1-3 = -2  (local min)</div>
+<table class="vtable">
+<tr><th>x</th><th>-∞</th><th></th><th>-1</th><th></th><th>1</th><th></th><th>+∞</th></tr>
+<tr><th>f'(x)</th><td></td><td style="color:var(--teal)">+</td><td>0</td><td style="color:var(--coral)">-</td><td>0</td><td style="color:var(--teal)">+</td><td></td></tr>
+<tr><th>f(x)</th><td>-∞</td><td class="arr-up">↗</td><td style="color:var(--teal)">2</td><td class="arr-dn">↘</td><td style="color:var(--coral)">-2</td><td class="arr-up">↗</td><td>+∞</td></tr>
+</table>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 14: LIMITES DE F ═══ -->
+<div class="page" id="p14">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--ab);font-size:14px">lim f</div>
+  <div><div class="ch-title">Déterminer les limites de f</div>
+  <div class="ch-sub"><span class="tag ta">Method guide</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Step-by-step method</div>
+<div class="card">
+<p style="font-size:13px;margin:0">
+<b>Step 1:</b> Identify the form (direct substitution works? indeterminate?)<br>
+<b>Step 2:</b> If indeterminate form (0/0, ∞/∞, ∞-∞, 0×∞):<br>
+&nbsp;&nbsp;&nbsp;• Factor and simplify<br>
+&nbsp;&nbsp;&nbsp;• Multiply top & bottom by conjugate<br>
+&nbsp;&nbsp;&nbsp;• Factor by the dominant term<br>
+&nbsp;&nbsp;&nbsp;• Use croissance comparée (e^x vs poly)<br>
+&nbsp;&nbsp;&nbsp;• Use Gendarmes theorem (bounded × → 0)<br>
+<b>Step 3:</b> Write a clean conclusion with the limit value or ±∞
+</p>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Indeterminate forms — techniques</div>
+<table>
+<tr><th>Form</th><th>Technique</th></tr>
+<tr><td>0/0 (polynomial)</td><td>Factor, cancel the common root</td></tr>
+<tr><td>∞/∞ (polynomial)</td><td>Factor by highest power of x</td></tr>
+<tr><td>∞/∞ (with e^x)</td><td>Croissance comparée: e^x dominates</td></tr>
+<tr><td>∞ - ∞ (with sqrt)</td><td>Multiply by conjugate</td></tr>
+<tr><td>0 × ∞</td><td>Rewrite as 0/(1/∞) or ∞/(1/0)</td></tr>
+<tr><td>bounded × (→0)</td><td>Gendarmes: -|f|≤f≤|f|, if |f|→0 then f→0</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sec-title">Example: ∞-∞ form</div>
+<div class="f">lim(x→+∞)  sqrt(x+1) - sqrt(x)
+
+Multiply by conjugate:
+= (sqrt(x+1) - sqrt(x)) × (sqrt(x+1) + sqrt(x))
+                          ────────────────────────
+                           sqrt(x+1) + sqrt(x)
+
+= (x+1-x) / (sqrt(x+1) + sqrt(x))
+= 1 / (sqrt(x+1) + sqrt(x))  →  0</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 15: VARIATIONS DE F ═══ -->
+<div class="page" id="p15">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--tb);font-size:16px">↗↘</div>
+  <div><div class="ch-title">Déterminer les variations de f</div>
+  <div class="ch-sub"><span class="tag tt">Derivatives</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Complete method</div>
+<div class="card">
+<p style="font-size:13px;margin:0">
+<b>1.</b> State the domain of f<br>
+<b>2.</b> Compute f'(x) — use product/quotient/chain rules as needed<br>
+<b>3.</b> Factor f'(x) completely<br>
+<b>4.</b> Find where f'(x) = 0 (critical points)<br>
+<b>5.</b> Find where f'(x) is undefined (domain issues)<br>
+<b>6.</b> Build a sign table of f'(x)<br>
+<b>7.</b> Translate signs to variation: + → ↗, - → ↘<br>
+<b>8.</b> Compute f at each critical point<br>
+<b>9.</b> Draw the tableau de variation
+</p>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Sign table of f'(x)</div>
+<div class="f">Example: f'(x) = (x-2)(x+1)
+
+Roots: x = -1  and  x = 2
+
+Test x = 0: f'(0) = (0-2)(0+1) = -2 < 0
+
+Sign table:
+  x < -1:    (+)(-) = -    f decreasing
+  -1 < x < 2: (-)(+) = -  f decreasing  ← same sign
+  x > 2:     (+)(+) = +    f increasing</div>
+<div class="tip">Always test a point in each interval, don't assume!</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 16: BERNOULLI & BINOMIALE ═══ -->
+<div class="page" id="p16">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--pb);font-size:16px">B(n,p)</div>
+  <div><div class="ch-title">Bernoulli &amp; Binomiale</div>
+  <div class="ch-sub"><span class="tag tp">Probability</span><span class="tag tt">Casio Guide</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Bernoulli trial</div>
+<div class="f">One experiment, two outcomes:
+  Success: probability p
+  Failure: probability 1-p = q
+
+E(X) = p
+V(X) = p(1-p) = pq</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Binomial distribution B(n, p)</div>
+<div class="f">n independent Bernoulli trials. X = number of successes.
+
+P(X = k) = C(n,k) × p^k × (1-p)^(n-k)
+
+where C(n,k) = n! / (k! × (n-k)!)
+
+E(X) = np
+V(X) = np(1-p)
+σ(X) = sqrt(np(1-p))</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Casio Graph 35+E — how to use</div>
+<div class="card">
+<p style="font-size:13px;margin:0;line-height:2">
+<b>To calculate P(X = k):</b><br>
+<code>MENU → STAT → DIST (F5) → BINM (F5) → Bpd (F1)</code><br>
+Enter: x = k, Numtrial = n, p = p → Execute<br><br>
+<b>To calculate P(X ≤ k):</b><br>
+<code>MENU → STAT → DIST (F5) → BINM (F5) → Bcd (F2)</code><br>
+Enter: x = k, Numtrial = n, p = p → Execute<br><br>
+<b>To calculate P(X ≥ k) = 1 - P(X ≤ k-1):</b><br>
+Use Bcd with x = k-1, then compute 1 - answer<br><br>
+<b>C(n,k) on Casio:</b><br>
+Type n, then <code>OPTN → PROB (F6) → nCr (F3)</code>, then type k
+</p>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Interactive binomial calculator</div>
+<div class="ctrl">
+  <label>n</label><input type="range" min="1" max="30" step="1" value="10" id="bn" oninput="updateBinom()"><span class="cv" id="bn-out">10</span>
+  <label>p</label><input type="range" min="0.05" max="0.95" step="0.05" value="0.4" id="bp" oninput="updateBinom()"><span class="cv" id="bp-out">0.40</span>
+</div>
+<div class="card-row" id="binom-cards"></div>
+<div class="cw"><canvas id="binom-chart" role="img" aria-label="Binomial distribution histogram"></canvas></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 17: GRANDS NOMBRES ═══ -->
+<div class="page" id="p17">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--tb);font-size:14px">BT</div>
+  <div><div class="ch-title">Loi des Grands Nombres &amp; Bienaymé-Tchebychev</div>
+  <div class="ch-sub"><span class="tag tt">Statistics</span><span class="tag tp">Convergence</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Bienaymé-Tchebychev inequality</div>
+<div class="f t">For any X with mean mu and variance sigma²:
+
+P(|X - mu| ≥ epsilon) ≤ sigma² / epsilon²
+
+Equivalent form:
+P(|X - mu| < epsilon) ≥ 1 - sigma²/epsilon²</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Applied to the sample mean M_n</div>
+<div class="f">X1, X2, ..., Xn are i.i.d. with mean mu, variance sigma²
+
+M_n = (X1 + X2 + ... + Xn) / n
+
+E(M_n) = mu
+V(M_n) = sigma² / n    ← gets smaller as n grows
+
+Applying BT to M_n:
+P(|M_n - mu| ≥ epsilon) ≤ sigma² / (n * epsilon²)
+→ 0 as n → infinity</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Bac question type: find n</div>
+<div class="card">
+<p style="font-size:13px;margin:0">
+<b>Goal:</b> P(a &lt; M_n &lt; b) ≥ p<br><br>
+<b>Step 1:</b> mu = (a+b)/2,  epsilon = (b-a)/2<br>
+<b>Step 2:</b> Rewrite as P(|M_n - mu| &lt; epsilon) ≥ p<br>
+<b>Step 3:</b> BT gives:  1 - sigma²/(n*epsilon²) ≥ p<br>
+<b>Step 4:</b> n ≥ sigma² / (epsilon² * (1-p))<br>
+<b>Step 5:</b> Round UP to the nearest integer
+</p>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Interactive BT calculator</div>
+<div class="ctrl">
+  <label>sigma²</label><input type="range" min="1" max="100" step="1" value="25" id="bt-v" oninput="updateBT()"><span class="cv" id="bt-v-out">25</span>
+  <label>epsilon</label><input type="range" min="0.5" max="10" step="0.5" value="3" id="bt-e" oninput="updateBT()"><span class="cv" id="bt-e-out">3.0</span>
+</div>
+<div class="card-row" id="bt-cards"></div>
+<div class="cw"><canvas id="bt-chart" role="img" aria-label="BT bound vs n"></canvas></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 18: BEZOUT ═══ -->
+<div class="page" id="p18">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--ab);font-size:16px">au+bv</div>
+  <div><div class="ch-title">Théorème de Bezout</div>
+  <div class="ch-sub"><span class="tag ta">Number theory</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Statement</div>
+<div class="f a">Two integers a and b are coprime (gcd(a,b) = 1)
+if and only if there exist integers u and v such that:
+
+  a*u + b*v = 1
+
+This (u, v) is called a Bezout pair.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">How to find Bezout coefficients</div>
+<div class="card">
+<p style="font-size:13px;margin:0">
+Use the <b>Extended Euclidean Algorithm</b>:<br>
+1. Apply Euclidean division repeatedly until remainder = 1<br>
+2. Back-substitute to express 1 as a combination of a and b
+</p>
+</div>
+<div class="f">Example: gcd(15, 7):
+  15 = 2×7 + 1
+
+Back-substitute:
+  1 = 15 - 2×7
+  → u = 1, v = -2
+
+Check: 15×1 + 7×(-2) = 15 - 14 = 1 ✓</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Use: Gauss's lemma</div>
+<div class="f">If gcd(a,b) = 1  and  a divides b*c,
+then  a divides c.
+
+This follows from Bezout: multiply a*u + b*v = 1 by c.</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 19: GRANDS THÉORÈMES ═══ -->
+<div class="page" id="p19">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--pb);font-size:14px">Thm</div>
+  <div><div class="ch-title">Théorèmes &amp; Rules — Complete Summary</div>
+  <div class="ch-sub"><span class="tag tp">All chapters</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Master reference table</div>
+<table>
+<tr><th>Theorem</th><th>Condition</th><th>Conclusion</th></tr>
+<tr><td>IVT (TVI)</td><td>f continuous [a,b], f(a)f(b)&lt;0</td><td>∃c∈]a,b[: f(c)=0</td></tr>
+<tr><td>Corollary IVT</td><td>+ f strictly monotone</td><td>c is UNIQUE</td></tr>
+<tr><td>Point fixe</td><td>f continuous, f:[a,b]→[a,b]</td><td>∃c: f(c)=c</td></tr>
+<tr><td>Gendarmes</td><td>g≤f≤h, g→L and h→L</td><td>f→L</td></tr>
+<tr><td>Comparaison</td><td>f≤g, f→+∞</td><td>g→+∞</td></tr>
+<tr><td>Croissance comparée</td><td>e^x vs x^n as x→+∞</td><td>x^n/e^x → 0</td></tr>
+<tr><td>Bezout</td><td>gcd(a,b)=1</td><td>∃u,v: au+bv=1</td></tr>
+<tr><td>BT inequality</td><td>Any X with mean, variance</td><td>P(|X-mu|≥ε)≤σ²/ε²</td></tr>
+<tr><td>Loi des grands nombres</td><td>i.i.d. X1...Xn, mean mu</td><td>M_n→mu in probability</td></tr>
+<tr><td>Bernoulli → Binomiale</td><td>n indep Bernoulli(p)</td><td>X~B(n,p)</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sec-title">Derivative facts</div>
+<table>
+<tr><th>Fact</th><th>Meaning</th></tr>
+<tr><td>f'(a) = 0 and f' changes sign</td><td>Local min or max at a</td></tr>
+<tr><td>f'(a) = 0, f'' (a)&gt;0</td><td>Local minimum at a</td></tr>
+<tr><td>f'(a) = 0, f''(a)&lt;0</td><td>Local maximum at a</td></tr>
+<tr><td>f''(a) = 0 and f'' changes sign</td><td>Inflection point at a</td></tr>
+<tr><td>f'(a) is the slope of the tangent</td><td>y = f(a) + f'(a)(x-a)</td></tr>
+</table>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 20: PYTHON ═══ -->
+<div class="page" id="p20">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--tb);font-size:18px">&#x1F40D;</div>
+  <div><div class="ch-title">Python — Terminale Maths</div>
+  <div class="ch-sub"><span class="tag tt">while</span><span class="tag tp">for</span><span class="tag ta">functions</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">while loop — when you don't know how many steps</div>
+<div class="code"><span class="cm"># Simulate: while condition is TRUE, keep looping</span>
+n = 0
+u = 100
+<span class="kw">while</span> u > 50:
+    u = u * 0.9    <span class="cm"># update the variable</span>
+    n = n + 1      <span class="cm"># count the steps</span>
+<span class="fn">print</span>(n)          <span class="cm"># how many steps until u ≤ 50</span></div>
+<div class="warn">Common trap: the condition in while is the CONTINUE condition. The loop stops when it becomes FALSE.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">for loop — when you know the count</div>
+<div class="code"><span class="cm"># range(a, b) gives a, a+1, ..., b-1</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(5):          <span class="cm"># 0,1,2,3,4</span>
+    <span class="fn">print</span>(i)
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(1, 6):        <span class="cm"># 1,2,3,4,5</span>
+    <span class="fn">print</span>(i)
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(0, 10, 2):     <span class="cm"># 0,2,4,6,8</span>
+    <span class="fn">print</span>(i)</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Functions, return, and how to read them</div>
+<div class="code"><span class="kw">def</span> <span class="fn">suite</span>(n):
+    u = 1
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n):
+        u = 2 * u + 1
+    <span class="kw">return</span> u
+
+<span class="cm"># Reading strategy: simulate line by line in a table
+# n=3: u=1 → 3 → 7 → 15  →  return 15</span></div>
+<div class="tip">At the bac: trace through the code by hand. Make a table with columns for each variable, and fill in the value after each line.</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Dichotomy in Python</div>
+<div class="code"><span class="kw">def</span> <span class="fn">dichotomie</span>(a, b, precision):
+    <span class="kw">while</span> b - a > precision:
+        m = (a + b) / 2
+        <span class="kw">if</span> f(a) * f(m) < 0:
+            b = m
+        <span class="kw">else</span>:
+            a = m
+    <span class="kw">return</span> (a + b) / 2</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Simulate Python code here</div>
+<div class="ctrl">
+  <label>n =</label>
+  <input type="number" id="py-n" value="5" min="0" max="20" style="width:60px;font-size:13px">
+  <button onclick="runPython()">Simulate suite(n)</button>
+</div>
+<div id="py-out" class="code" style="min-height:40px"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════ 21: CASIO ═══ -->
+<div class="page" id="p21">
+<div class="ch-hdr">
+  <div class="badge" style="background:var(--bg3);font-size:16px">&#x1F5A9;</div>
+  <div><div class="ch-title">Casio Graph 35+E — Cheat Sheet</div>
+  <div class="ch-sub"><span class="tag ta">Calculator</span><span class="tag tp">Binomiale</span></div></div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Binomial probabilities</div>
+<table>
+<tr><th>What you want</th><th>Path on Casio</th></tr>
+<tr><td>P(X = k)</td><td>MENU → STAT → F5 (DIST) → F5 (BINM) → F1 (Bpd)<br>x=k, Numtrial=n, p=p</td></tr>
+<tr><td>P(X ≤ k)</td><td>Same path → F2 (Bcd)<br>x=k, Numtrial=n, p=p</td></tr>
+<tr><td>P(X ≥ k)</td><td>1 − Bcd(k-1, n, p)</td></tr>
+<tr><td>P(a ≤ X ≤ b)</td><td>Bcd(b) − Bcd(a-1)</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sec-title">Combinations C(n, k)</div>
+<div class="card">
+<p style="font-size:13px;margin:0">
+Type <b>n</b>, then press:<br>
+<code>OPTN → F6 (→) → F3 (PROB) → F3 (nCr)</code><br>
+Then type <b>k</b> and press EXE
+</p>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-title">Graphing a function</div>
+<table>
+<tr><th>Task</th><th>Keys</th></tr>
+<tr><td>Enter function</td><td>MENU → GRAPH → enter Y1 = ...</td></tr>
+<tr><td>Draw graph</td><td>F6 (DRAW)</td></tr>
+<tr><td>Find root (zero)</td><td>SHIFT → F5 (G-SLV) → F1 (ROOT)</td></tr>
+<tr><td>Find min/max</td><td>SHIFT → F5 (G-SLV) → F2 (MAX) or F3 (MIN)</td></tr>
+<tr><td>Find intersection</td><td>SHIFT → F5 (G-SLV) → F5 (ISCT)</td></tr>
+<tr><td>Zoom in</td><td>SHIFT → F2 (Zoom) → F2 (ZIN)</td></tr>
+<tr><td>Set window</td><td>SHIFT → F3 (V-WIN)</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sec-title">Sequences on Casio</div>
+<table>
+<tr><th>Task</th><th>Keys</th></tr>
+<tr><td>Define u(n)</td><td>MENU → RECUR → enter a(n)</td></tr>
+<tr><td>Set starting values</td><td>F5 (SET) → enter a1, start, end</td></tr>
+<tr><td>Table of values</td><td>F6 (TABLE)</td></tr>
+</table>
+</div>
+</div>
+
+</main><!-- end content -->
+</div><!-- end shell -->
+
+<script>
+/* ===== NAV ===== */
+var charts={};
+function go(i){
+  document.querySelectorAll('.page').forEach(function(p,j){p.classList.toggle('on',j===i)});
+  document.querySelectorAll('.nav').forEach(function(n,j){n.classList.toggle('on',j===i)});
+  if(i===4&&!charts.asym) initAsym();
+  if(i===5&&!charts.cc)   initCC();
+  if(i===9&&!charts.ivt)  initIVT();
+  if(i===12&&!charts.tan) initTan();
+  if(i===16&&!charts.bn)  initBinom();
+  if(i===17&&!charts.bt)  initBT();
+}
+
+/* ===== DOT PRODUCT CALC ===== */
+function calcDot(){
+  var a=+document.getElementById('ua').value,b=+document.getElementById('ub').value,c=+document.getElementById('uc').value;
+  var d=+document.getElementById('va').value,e=+document.getElementById('vb').value,f=+document.getElementById('vc').value;
+  var dot=a*d+b*e+c*f;
+  var nu=Math.sqrt(a*a+b*b+c*c),nv=Math.sqrt(d*d+e*e+f*f);
+  var cosT=(nu>0&&nv>0)?dot/(nu*nv):0;
+  var ang=Math.acos(Math.max(-1,Math.min(1,cosT)))*180/Math.PI;
+  document.getElementById('dot-res').innerHTML=
+    'u · v = '+a+'×'+d+' + '+b+'×'+e+' + '+c+'×'+f+' = <b>'+dot+'</b><br>'+
+    '||u|| = '+nu.toFixed(4)+'   ||v|| = '+nv.toFixed(4)+'<br>'+
+    'cos(theta) = '+cosT.toFixed(4)+'   →   theta = '+ang.toFixed(2)+'°<br>'+
+    (Math.abs(dot)<0.001?'<span style="color:var(--teal)">⊥ Vectors are perpendicular!</span>':'');
+}
+
+/* ===== ASYMPTOTES ===== */
+function initAsym(){
+  var ctx=document.getElementById('asym-chart').getContext('2d');
+  charts.asym=new Chart(ctx,{type:'line',data:{labels:[],datasets:[
+    {data:[],borderColor:'#534AB7',borderWidth:2,pointRadius:0,fill:false,label:'f(x)'},
+    {data:[],borderColor:'#D85A30',borderWidth:1,borderDash:[5,3],pointRadius:0,fill:false,label:'asymptote'}
+  ]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{
+    y:{min:-8,max:8,ticks:{color:'#888'},grid:{color:'rgba(128,128,128,.1)'}},
+    x:{ticks:{color:'#888',maxTicksLimit:8},grid:{color:'rgba(128,128,128,.1)'}}
+  }}});
+  updateAsym();
+}
+function updateAsym(){
+  if(!charts.asym)return;
+  var fn=document.getElementById('asym-fn').value;
+  var xs=[],fd=[],ad=[];
+  for(var i=-50;i<=50;i++){
+    var x=i*0.2;
+    if(Math.abs(x)<0.05)continue;
+    xs.push(x.toFixed(1));
+    var y,a;
+    if(fn==='hor'){y=1/x;a=0;}
+    else if(fn==='obl'){y=(x*x+1)/x;a=x;}
+    else{var ex=Math.exp(x);y=ex/(1+ex);a=x>0?1:0;}
+    fd.push(Math.max(-8,Math.min(8,y)));
+    ad.push(a);
+  }
+  var info='';
+  if(fn==='hor') info='Vertical asymptote: x=0 | Horizontal asymptote: y=0';
+  else if(fn==='obl') info='Vertical asymptote: x=0 | Oblique asymptote: y=x';
+  else info='Horizontal asymptote: y=0 (x→-∞) | Horizontal asymptote: y=1 (x→+∞)';
+  document.getElementById('asym-info').textContent=info;
+  charts.asym.data.labels=xs;
+  charts.asym.data.datasets[0].data=fd;
+  charts.asym.data.datasets[1].data=ad;
+  charts.asym.update();
+}
+
+/* ===== CROISSANCE COMPARÉE ===== */
+function initCC(){
+  var ctx=document.getElementById('cc-chart').getContext('2d');
+  charts.cc=new Chart(ctx,{type:'line',data:{labels:[],datasets:[
+    {data:[],borderColor:'#534AB7',borderWidth:2,pointRadius:0,fill:false,label:'x^n'},
+    {data:[],borderColor:'#1D9E75',borderWidth:2,pointRadius:0,borderDash:[4,3],fill:false,label:'e^x'}
+  ]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{
+    y:{beginAtZero:true,ticks:{color:'#888'},grid:{color:'rgba(128,128,128,.1)'}},
+    x:{ticks:{color:'#888',maxTicksLimit:8},grid:{color:'rgba(128,128,128,.1)'}}
+  }}});
+  updateCC();
+}
+function updateCC(){
+  if(!charts.cc)return;
+  var n=+document.getElementById('cc-n').value;
+  document.getElementById('cc-n-out').textContent=n;
+  var xs=[],pd=[],ed=[];
+  for(var i=0;i<=30;i++){
+    var x=i*0.3;
+    xs.push(x.toFixed(1));
+    pd.push(Math.pow(x,n));
+    ed.push(Math.exp(x));
+  }
+  charts.cc.data.labels=xs;
+  charts.cc.data.datasets[0].data=pd;
+  charts.cc.data.datasets[1].data=ed;
+  charts.cc.update();
+}
+
+/* ===== IVT ===== */
+function initIVT(){
+  var ctx=document.getElementById('ivt-chart').getContext('2d');
+  charts.ivt=new Chart(ctx,{type:'line',data:{labels:[],datasets:[
+    {data:[],borderColor:'#534AB7',borderWidth:2,pointRadius:0,fill:false},
+    {data:[],borderColor:'rgba(128,128,128,.4)',borderWidth:1,borderDash:[4,3],pointRadius:0,fill:false},
+    {data:[],borderColor:'#1D9E75',pointRadius:7,pointBackgroundColor:'#1D9E75',showLine:false},
+    {data:[],borderColor:'#D85A30',pointRadius:7,pointBackgroundColor:'#D85A30',showLine:false}
+  ]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{
+    y:{ticks:{color:'#888'},grid:{color:'rgba(128,128,128,.1)'}},
+    x:{ticks:{color:'#888',maxTicksLimit:8},grid:{color:'rgba(128,128,128,.1)'}}
+  }}});
+  updateIVT();
+}
+function updateIVT(){
+  if(!charts.ivt)return;
+  var a=+document.getElementById('ivt-a').value;
+  var b=+document.getElementById('ivt-b').value;
+  document.getElementById('ivt-a-out').textContent=a.toFixed(1);
+  document.getElementById('ivt-b-out').textContent=b.toFixed(1);
+  var f=function(x){return x*x*x-x-1;};
+  var xs=[],fd=[],zl=[],pa=[],pb=[];
+  for(var i=-40;i<=40;i++){
+    var x=i*0.1;
+    xs.push(x.toFixed(1));
+    fd.push(f(x));
+    zl.push(0);
+    pa.push(null); pb.push(null);
+  }
+  var ai=Math.round((a+4)*10), bi=Math.round((b+4)*10);
+  if(ai>=0&&ai<pa.length) pa[ai]=f(a);
+  if(bi>=0&&bi<pb.length) pb[bi]=f(b);
+  var fa=f(a).toFixed(3),fb=f(b).toFixed(3);
+  var opp=f(a)*f(b)<0;
+  document.getElementById('ivt-info').innerHTML=
+    'f(x) = x³ - x - 1 &nbsp;&nbsp; f(a='+a+') = '+fa+'&nbsp;&nbsp; f(b='+b+') = '+fb+'<br>'+
+    (opp?'<span style="color:var(--teal)">Opposite signs ✓ → IVT applies: ∃c∈]'+a+','+b+'[ with f(c)=0</span>':
+         '<span style="color:var(--coral)">Same sign ✗ → cannot conclude from IVT</span>');
+  charts.ivt.data.labels=xs;
+  charts.ivt.data.datasets[0].data=fd;
+  charts.ivt.data.datasets[1].data=zl;
+  charts.ivt.data.datasets[2].data=pa;
+  charts.ivt.data.datasets[3].data=pb;
+  charts.ivt.update();
+}
+
+/* ===== DICHOTOMY ===== */
+function stepDich(){
+  var f=function(x){return x*x*x-x-1;};
+  var a=-2,b=3,prec=+document.getElementById('dich-prec').value;
+  var log='Seeking root of f(x)=x³-x-1 on [-2,3]\n';
+  var iter=0;
+  while(b-a>prec&&iter<50){
+    var m=(a+b)/2;
+    log+='Iter '+(++iter)+': a='+a.toFixed(6)+' b='+b.toFixed(6)+' m='+m.toFixed(6)+' f(m)='+f(m).toFixed(6)+'\n';
+    if(f(a)*f(m)<0) b=m; else a=m;
+  }
+  log+='Root ≈ '+((a+b)/2).toFixed(6)+'  (precision '+prec+')';
+  document.getElementById('dich-log').textContent=log;
+}
+
+/* ===== TANGENT ===== */
+function initTan(){
+  var ctx=document.getElementById('tan-chart').getContext('2d');
+  charts.tan=new Chart(ctx,{type:'line',data:{labels:[],datasets:[
+    {data:[],borderColor:'#534AB7',borderWidth:2,pointRadius:0,fill:false,label:'f(x)'},
+    {data:[],borderColor:'#D85A30',borderWidth:1.5,borderDash:[6,3],pointRadius:0,fill:false,label:'tangent'},
+    {data:[],borderColor:'#1D9E75',pointRadius:6,pointBackgroundColor:'#1D9E75',showLine:false,label:'point'}
+  ]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{
+    y:{ticks:{color:'#888'},grid:{color:'rgba(128,128,128,.1)'}},
+    x:{ticks:{color:'#888',maxTicksLimit:8},grid:{color:'rgba(128,128,128,.1)'}}
+  }}});
+  updateTan();
+}
+function getFns(fn){
+  if(fn==='sq') return{f:function(x){return x*x;},fp:function(x){return 2*x;},fpp:function(x){return 2;}};
+  if(fn==='cb') return{f:function(x){return x*x*x;},fp:function(x){return 3*x*x;},fpp:function(x){return 6*x;}};
+  if(fn==='ex') return{f:Math.exp,fp:Math.exp,fpp:Math.exp};
+  return{f:Math.sin,fp:Math.cos,fpp:function(x){return -Math.sin(x);}};
+}
+function updateTan(){
+  var a=+document.getElementById('tan-a').value;
+  var fn=document.getElementById('tan-fn').value;
+  document.getElementById('tan-a-out').textContent=a.toFixed(1);
+  var fns=getFns(fn);
+  var xs=[],fd=[],td=[],pd=[];
+  for(var i=-30;i<=30;i++){
+    var x=i*0.18;
+    xs.push(x.toFixed(2));
+    var y=fns.f(x); if(!isFinite(y)) y=null;
+    fd.push(y);
+    td.push(fns.f(a)+fns.fp(a)*(x-a));
+    pd.push(null);
+  }
+  var mid=Math.round(xs.length/2);
+  pd[mid]=fns.f(a);
+  var fpa=fns.fp(a),fppa=fns.fpp(a);
+  document.getElementById('tan-stats').innerHTML=
+    '<div class="mc"><div class="mc-lbl">f(a)</div><div class="mc-val">'+fns.f(a).toFixed(3)+'</div></div>'+
+    '<div class="mc"><div class="mc-lbl">f\'(a) — slope</div><div class="mc-val">'+fpa.toFixed(3)+'</div></div>'+
+    '<div class="mc" style="border-left:3px solid '+(fppa>=0?'var(--teal)':'var(--coral)')+'"><div class="mc-lbl">f\'\'(a)</div><div class="mc-val" style="color:'+(fppa>=0?'var(--teal)':'var(--coral)')+'">'+fppa.toFixed(3)+' → '+(fppa>0?'convex ∪':'fppa<0'?'concave ∩':'inflection')+'</div></div>';
+  charts.tan.data.labels=xs;
+  charts.tan.data.datasets[0].data=fd;
+  charts.tan.data.datasets[1].data=td;
+  charts.tan.data.datasets[2].data=pd;
+  charts.tan.update();
+}
+
+/* ===== BINOMIAL ===== */
+function fact(n){if(n<=1)return 1;var r=1;for(var i=2;i<=n;i++)r*=i;return r;}
+function comb(n,k){return fact(n)/(fact(k)*fact(n-k));}
+function initBinom(){
+  var ctx=document.getElementById('binom-chart').getContext('2d');
+  charts.bn=new Chart(ctx,{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:'rgba(83,74,183,.75)',borderColor:'#534AB7',borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{color:'#888',callback:function(v){return(v*100).toFixed(0)+'%';}},grid:{color:'rgba(128,128,128,.1)'}},x:{ticks:{color:'#888'},grid:{color:'rgba(128,128,128,.1)'}}}}});
+  updateBinom();
+}
+function updateBinom(){
+  var n=+document.getElementById('bn').value,p=+document.getElementById('bp').value;
+  document.getElementById('bn-out').textContent=n;
+  document.getElementById('bp-out').textContent=p.toFixed(2);
+  var ls=[],d=[];
+  for(var k=0;k<=n;k++){ls.push(k);d.push(comb(n,k)*Math.pow(p,k)*Math.pow(1-p,n-k));}
+  var mu=(n*p).toFixed(3),v=(n*p*(1-p)).toFixed(3),s=Math.sqrt(n*p*(1-p)).toFixed(3);
+  document.getElementById('binom-cards').innerHTML=
+    '<div class="mc"><div class="mc-lbl">E(X)=np</div><div class="mc-val">'+mu+'</div></div>'+
+    '<div class="mc"><div class="mc-lbl">V(X)=np(1-p)</div><div class="mc-val">'+v+'</div></div>'+
+    '<div class="mc"><div class="mc-lbl">sigma(X)</div><div class="mc-val">'+s+'</div></div>';
+  if(!charts.bn)return;
+  charts.bn.data.labels=ls;
+  charts.bn.data.datasets[0].data=d;
+  charts.bn.update();
+}
+
+/* ===== BT ===== */
+function initBT(){
+  var ctx=document.getElementById('bt-chart').getContext('2d');
+  charts.bt=new Chart(ctx,{type:'line',data:{labels:[],datasets:[
+    {data:[],borderColor:'#D85A30',borderWidth:2,borderDash:[5,3],pointRadius:0,fill:false,label:'BT bound'},
+    {data:[],borderColor:'#1D9E75',borderWidth:2,pointRadius:0,fill:false,label:'Confidence'}
+  ]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{
+    y:{min:0,max:1,ticks:{color:'#888',callback:function(v){return(v*100).toFixed(0)+'%';}},grid:{color:'rgba(128,128,128,.1)'}},
+    x:{ticks:{color:'#888',maxTicksLimit:8},grid:{color:'rgba(128,128,128,.1)'}}
+  }}});
+  updateBT();
+}
+function updateBT(){
+  var s2=+document.getElementById('bt-v').value,eps=+document.getElementById('bt-e').value;
+  document.getElementById('bt-v-out').textContent=s2;
+  document.getElementById('bt-e-out').textContent=eps.toFixed(1);
+  var ns=[],bd=[],cd=[];
+  for(var n=1;n<=300;n++){ns.push(n);var b=Math.min(1,s2/(n*eps*eps));bd.push(b);cd.push(Math.max(0,1-b));}
+  var n95=Math.ceil(s2/(eps*eps*0.05)),n99=Math.ceil(s2/(eps*eps*0.01));
+  document.getElementById('bt-cards').innerHTML=
+    '<div class="mc"><div class="mc-lbl">n for 95% confidence</div><div class="mc-val" style="color:var(--teal)">'+n95+'</div></div>'+
+    '<div class="mc"><div class="mc-lbl">n for 99% confidence</div><div class="mc-val" style="color:var(--purple)">'+n99+'</div></div>'+
+    '<div class="mc"><div class="mc-lbl">BT bound at n='+n95+'</div><div class="mc-val" style="color:var(--coral)">'+(s2/(n95*eps*eps)).toFixed(4)+'</div></div>';
+  if(!charts.bt)return;
+  charts.bt.data.labels=ns;
+  charts.bt.data.datasets[0].data=bd;
+  charts.bt.data.datasets[1].data=cd;
+  charts.bt.update();
+}
+
+/* ===== PYTHON SIM ===== */
+function runPython(){
+  var n=+document.getElementById('py-n').value;
+  var u=1,log='def suite(n):\n    u = 1\n    for i in range(n):\n        u = 2*u + 1\n    return u\n\n';
+  log+='Trace for n='+n+':\n';
+  log+='i=start: u=1\n';
+  var uu=1;
+  for(var i=0;i<n;i++){uu=2*uu+1;log+='i='+i+': u = 2×'+(uu-1)/2+'+1 = '+uu+'\n';}
+  log+='\nReturn: '+uu;
+  document.getElementById('py-out').textContent=log;
+}
+
+/* init controls that don't need charts */
+document.querySelectorAll('#ivt-a,#ivt-b').forEach(function(el){el.addEventListener('input',updateIVT);});
+document.getElementById('cc-n').addEventListener('input',updateCC);
+document.getElementById('bt-v').addEventListener('input',updateBT);
+document.getElementById('bt-e').addEventListener('input',updateBT);
+document.getElementById('bn').addEventListener('input',updateBinom);
+document.getElementById('bp').addEventListener('input',updateBinom);
+document.getElementById('tan-a').addEventListener('input',updateTan);
+document.getElementById('tan-fn').addEventListener('change',updateTan);
+</script>
+</body>
+</html>
